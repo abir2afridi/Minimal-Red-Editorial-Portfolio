@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState, useRef } from 'react';
 import { Stripes } from './Stripes';
 import { Globe, Star, Clock, MoveDown, Instagram, Twitter, Dribbble, Camera, Maximize2, Scan, Hash } from 'lucide-react';
@@ -15,7 +16,6 @@ export const Hero: React.FC = () => {
   useEffect(() => {
     setIsMounted(true);
     
-    // Set initial spotlight position to center
     setClientPos({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
 
     let progress = 0;
@@ -70,17 +70,15 @@ export const Hero: React.FC = () => {
     };
   }, []);
 
-  // New High-Contrast Minimalist Images
-  const mainPhotoUrl = "https://images.unsplash.com/photo-1518005020480-170281bb2600?q=80&w=2073&auto=format&fit=crop"; 
-  const secondaryPhotoUrl = "https://images.unsplash.com/photo-1505330622279-bf7d7fc918f4?q=80&w=2070&auto=format&fit=crop";
-  const thirdPhotoUrl = "https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=2070&auto=format&fit=crop";
+  // New Editorial Photography
+  const mainPhotoUrl = "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop"; 
+  const secondaryPhotoUrl = "https://images.unsplash.com/photo-1449156001931-828320f726b5?q=80&w=2070&auto=format&fit=crop";
+  const thirdPhotoUrl = "https://images.unsplash.com/photo-1493397212122-2b85def8d0b0?q=80&w=2070&auto=format&fit=crop";
 
   return (
     <section className="relative w-full h-screen bg-brand-black text-white overflow-hidden flex flex-row p-0 selection:bg-brand-red select-none">
       
-      {/* 1. Background Layers */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-          {/* Base Image */}
           <img 
             src={mainPhotoUrl}
             alt="" 
@@ -91,7 +89,6 @@ export const Hero: React.FC = () => {
             }}
           />
           
-          {/* Scanline & Grid Overlays */}
           <div className="absolute inset-0 z-10 opacity-[0.05] animate-scanline pointer-events-none overflow-hidden">
               <div className="w-full h-[1px] bg-brand-red shadow-[0_0_10px_#D00000]"></div>
           </div>
@@ -99,7 +96,6 @@ export const Hero: React.FC = () => {
           <div className="absolute inset-0 bg-radial-gradient from-transparent via-brand-black/20 to-brand-black/95 z-10"></div>
       </div>
 
-      {/* 2. Interactive "Lens" Reveal */}
       <div 
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
@@ -115,7 +111,6 @@ export const Hero: React.FC = () => {
          />
       </div>
 
-      {/* 3. Global Sidebar UI */}
       <aside className={`relative z-[70] w-16 md:w-20 border-r border-white/10 flex flex-col justify-between items-center py-10 bg-brand-black/40 backdrop-blur-md transition-transform duration-1000 delay-300 ${isMounted ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="flex flex-col items-center gap-10">
               <div className="flex flex-col items-center gap-2">
@@ -137,10 +132,8 @@ export const Hero: React.FC = () => {
           </div>
       </aside>
 
-      {/* 4. Main Content Stack */}
       <div className="flex-1 flex flex-col relative">
           
-          {/* Header */}
           <header className={`p-8 md:p-12 flex justify-between items-start z-[60] transition-all duration-1000 delay-500 ${isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
             <div className="flex flex-col gap-2 group cursor-hover">
                <div className="flex items-center gap-3">
@@ -172,7 +165,6 @@ export const Hero: React.FC = () => {
             </button>
           </header>
 
-          {/* Asset Plates (Floating in 3D Space) */}
           <div className="absolute inset-0 z-20 pointer-events-none hidden lg:block overflow-hidden">
               <div 
                 className="absolute w-[280px] h-[400px] top-[20%] left-[8%] shadow-2xl border-[12px] border-white overflow-hidden transition-all duration-700 ease-out"
@@ -188,10 +180,8 @@ export const Hero: React.FC = () => {
               </div>
           </div>
 
-          {/* CENTER STAGE: THE TYPOGRAPHY (Vertical Centering Ensured) */}
           <div className="flex-1 relative flex flex-col justify-center items-center z-50 pointer-events-none">
              
-             {/* Large Background Watermark */}
              <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden opacity-[0.03]">
                  <span className="text-[60vw] font-black text-transparent select-none" style={{ WebkitTextStroke: '2px white' }}>JS</span>
              </div>
@@ -204,12 +194,10 @@ export const Hero: React.FC = () => {
                   transform: `rotateY(${mousePos.x * 15}deg) rotateX(${mousePos.y * -15}deg)`
               }}
              >
-                {/* Decorative Pattern Background */}
                 <div className="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] flex items-center justify-center -z-10 opacity-20">
                     <Stripes className="w-full h-32 text-brand-red/30" rotation={135} />
                 </div>
 
-                {/* Heading 1: VOLUME */}
                 <div className="flex items-baseline gap-6 md:gap-16 translate-z-[100px] mb-[-2vh] md:mb-[-4vh]">
                     <span className="hidden lg:block text-[10px] xl:text-[12px] font-black text-brand-red tracking-[3em] -rotate-90 origin-bottom translate-y-16 uppercase font-mono">EDITION_V4</span>
                     <h2 className="text-[clamp(80px,18vw,280px)] font-serif italic tracking-tighter text-white drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] leading-[0.8] pointer-events-auto cursor-hover">
@@ -217,7 +205,6 @@ export const Hero: React.FC = () => {
                     </h2>
                 </div>
                 
-                {/* Heading 2: FOUR */}
                 <div className="relative ml-8 md:ml-48 xl:ml-64 group translate-z-[250px] pointer-events-auto">
                     <h2 className="text-[clamp(120px,28vw,480px)] font-black uppercase leading-[0.75] tracking-tighter text-white transition-all duration-700 group-hover:tracking-widest drop-shadow-[0_40px_100px_rgba(0,0,0,0.9)] cursor-hover flex">
                        {['F', 'O', 'U', 'R'].map((char, i) => (
@@ -225,7 +212,6 @@ export const Hero: React.FC = () => {
                        ))}
                     </h2>
                     
-                    {/* Floating Editorial Badge */}
                     <div className="absolute -bottom-8 md:-bottom-16 -right-12 md:-right-40 bg-white text-black p-4 md:p-8 shadow-[0_40px_80px_rgba(0,0,0,0.5)] border-l-[15px] md:border-l-[25px] border-brand-red hidden md:block translate-z-[300px]">
                         <div className="flex flex-col gap-1">
                             <span className="text-[14px] xl:text-[18px] font-black tracking-[0.2em] uppercase leading-none">ARC_004_SPEC</span>
@@ -238,7 +224,6 @@ export const Hero: React.FC = () => {
              </div>
           </div>
 
-          {/* Footer Marquee & Scroll Indicator */}
           <footer className={`mt-auto p-8 md:p-12 z-[60] transition-all duration-1000 delay-[1200ms] ${isMounted ? 'opacity-100' : 'opacity-0'}`}>
               <div className="border-t border-white/10 pt-8 overflow-hidden mask-linear-fade">
                   <div className="flex whitespace-nowrap animate-marquee w-max">
@@ -253,13 +238,11 @@ export const Hero: React.FC = () => {
                   </div>
               </div>
               
-              {/* Center Bounce Arrow */}
               <div className="absolute bottom-6 md:bottom-12 left-1/2 -translate-x-1/2 text-white/10 animate-bounce pointer-events-none hidden lg:block">
                  <MoveDown size={32} />
               </div>
           </footer>
 
-          {/* 5. Lens Reticle (Independent Tracking HUD) */}
           <div 
             className="absolute pointer-events-none z-[100] transition-all duration-150 ease-out hidden lg:block"
             style={{ left: clientPos.x, top: clientPos.y, transform: 'translate(-50%, -50%)' }}

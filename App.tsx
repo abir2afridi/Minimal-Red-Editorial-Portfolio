@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Hero } from './components/Hero';
 import { WelcomeSpread } from './components/WelcomeSpread';
@@ -5,7 +6,6 @@ import { ProfileSpread } from './components/ProfileSpread';
 import { ProjectSpread } from './components/ProjectSpread';
 import { Project, UserProfile } from './types';
 import { CustomCursor } from './components/CustomCursor';
-import { ChatWidget } from './components/ChatWidget';
 import { ScrollReveal } from './components/ScrollReveal';
 
 const INITIAL_PROJECTS: Project[] = [
@@ -15,7 +15,7 @@ const INITIAL_PROJECTS: Project[] = [
     title: 'Project Minimal',
     category: 'Architecture',
     description: 'A comprehensive study of red space and brutalist structures. This project aims to minimize clutter while maximizing visual impact through bold color choices.',
-    image: 'https://picsum.photos/seed/redhair/600/800', // Red hair woman
+    image: 'https://picsum.photos/seed/redhair/600/800', 
     year: '24 July 2040',
     location: 'Address Here',
     budget: '30K',
@@ -27,7 +27,7 @@ const INITIAL_PROJECTS: Project[] = [
     title: 'Fashion Edit',
     category: 'Editorial',
     description: 'High fashion meets traditional Asian aesthetics. Using fans and silk textures to create a juxtaposition of old and new world design philosophies.',
-    image: 'https://picsum.photos/seed/asianfashion/600/800', // Fan/Fashion
+    image: 'https://picsum.photos/seed/asianfashion/600/800',
     year: '24 July 2040',
     location: 'Kyoto, JP',
     budget: '45K',
@@ -39,7 +39,7 @@ const INITIAL_PROJECTS: Project[] = [
     title: 'Corporate Identity',
     category: 'Branding',
     description: 'Corporate branding that refuses to be boring. Utilizing sharp angles and a monochromatic palette with aggressive red highlights to denote power.',
-    image: 'https://picsum.photos/seed/suitwoman/600/800', // Red suit
+    image: 'https://picsum.photos/seed/suitwoman/600/800',
     year: '24 July 2040',
     location: 'London, UK',
     budget: '120K',
@@ -65,12 +65,6 @@ function App() {
     setTimeout(() => setLoaded(true), 500);
   }, []);
 
-  // Construct context for the AI Chat
-  const chatContext = `
-    Profile: ${JSON.stringify(USER_PROFILE)}
-    Projects: ${JSON.stringify(INITIAL_PROJECTS)}
-  `;
-
   if (!loaded) {
     return (
       <div className="w-full h-screen bg-black flex items-center justify-center">
@@ -82,7 +76,6 @@ function App() {
   return (
     <main className="w-full bg-brand-white min-h-screen font-sans selection:bg-brand-red selection:text-white cursor-none">
       <CustomCursor />
-      <ChatWidget contextData={chatContext} />
 
       <Hero />
       
@@ -100,7 +93,6 @@ function App() {
         </ScrollReveal>
       ))}
 
-      {/* Footer / End */}
       <footer className="bg-brand-black text-white py-20 px-10 text-center relative z-10">
         <ScrollReveal>
             <div className="w-20 h-0.5 bg-brand-red mx-auto mb-6"></div>

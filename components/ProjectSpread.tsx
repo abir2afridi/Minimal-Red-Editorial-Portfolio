@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+
+import React from 'react';
 import { Project } from '../types';
 import { Stripes } from './Stripes';
-import { Sparkles } from 'lucide-react';
-import { rewriteContent } from '../services/geminiService';
 import { ScrollReveal } from './ScrollReveal';
 
 interface ProjectSpreadProps {
@@ -10,16 +9,6 @@ interface ProjectSpreadProps {
 }
 
 export const ProjectSpread: React.FC<ProjectSpreadProps> = ({ project }) => {
-  const [description, setDescription] = useState(project.description);
-  const [isEnhancing, setIsEnhancing] = useState(false);
-
-  const handleEnhance = async () => {
-    setIsEnhancing(true);
-    const newText = await rewriteContent(description, `Project titled ${project.title} (${project.category})`);
-    setDescription(newText);
-    setIsEnhancing(false);
-  };
-
   const renderContent = () => (
     <div className="flex flex-col h-full justify-center relative">
         <ScrollReveal delay={100} direction="up">
@@ -39,19 +28,8 @@ export const ProjectSpread: React.FC<ProjectSpreadProps> = ({ project }) => {
             <ScrollReveal delay={300} direction="up">
                 <h3 className="text-xs font-bold uppercase border-b border-gray-300 pb-1 mb-2 w-16">Description</h3>
                 <p className="text-xs text-gray-600 leading-relaxed text-justify mb-4 min-h-[80px]">
-                    {description}
+                    {project.description}
                 </p>
-                <button 
-                    onClick={handleEnhance}
-                    disabled={isEnhancing}
-                    className="group relative px-6 py-3 bg-gray-50 overflow-hidden border border-gray-200 text-[10px] uppercase font-bold tracking-widest text-brand-black hover:text-white transition-colors disabled:opacity-50 cursor-hover"
-                >
-                    <span className="absolute inset-0 w-full h-full bg-brand-black translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></span>
-                    <span className="relative flex items-center gap-2">
-                        <Sparkles size={12} className={isEnhancing ? "animate-spin" : ""} /> 
-                        {isEnhancing ? 'Refining...' : 'Enhance Text'}
-                    </span>
-                </button>
             </ScrollReveal>
         </div>
 
@@ -96,8 +74,8 @@ export const ProjectSpread: React.FC<ProjectSpreadProps> = ({ project }) => {
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-3/4 z-10 shadow-2xl overflow-hidden cursor-hover">
                          <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     </div>
-                    <div className="absolute top-0 left-10 w-4 h-full bg-stripes-red hidden md:block">
-                        <Stripes className="w-full h-full text-brand-red/20" />
+                    <div className="absolute top-0 left-10 w-4 h-full hidden md:block opacity-20">
+                        <Stripes className="w-full h-full text-brand-red" />
                     </div>
                      <div className="absolute bottom-20 -left-6 bg-brand-red text-white p-4 z-20 hidden md:block">
                         <Stripes className="w-8 h-8 text-white" />
